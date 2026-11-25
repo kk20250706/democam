@@ -1,0 +1,51 @@
+# 双相机帧同步录制配置
+camera:
+  # 先接 1 台做联调；第二台上线后改为 2，并在 devices 里补上它的序列号或 IP
+  count: 1
+  width: 1280
+  height: 1024
+  fps: 90
+  # 这台 MV-CU013-A0GC 的 Bayer8 排列是 BayerGB8
+  pixel_format: BayerGB8
+  # 现场自动曝光锁定：8287μs + 增益 13.6，画面平均亮度约 98。
+  # 1000μs 时房间几乎全黑。当前网卡无巨帧，这个曝光下实际约 45fps。
+  exposure_us: 8287
+  gain: 13.57
+  # 现场中性灰标定；配合 MVS BayerGB8 -> OpenCV BayerGR 解码。
+  # 标定后整幅图 B/G/R 均值为 91.2/91.6/91.7。
+  white_balance:
+    red: 1140
+    green: 1024
+    blue: 1540
+  # 这台 MV-CU013-A0GC 的触发源没有 Action1，只有 Software/Line。
+  # 帧同步用 MVS SDK 软触发（两台时同一拍 TriggerSoftware）。
+  # 若后续机型支持 Action1，把 sync_mode 改回 action。
+  sync_mode: software
+  trigger_selector: FrameBurstStart
+  action:
+    device_key: 1
+    group_key: 1
+    group_mask: 1
+    # 相机网段 192.168.0.0/24 的广播地址
+    broadcast_address: "192.168.0.255"
+    ack_timeout_ms: 50
+  # 已发现：MV-CU013-A0GC / DA6512948 / 192.168.0.15
+  devices:
+    - "DA6512948"
+
+preview:
+  # 预览降帧，减轻 Web 带宽（录制仍为满帧率）
+  fps: 15
+  jpeg_quality: 75
+
+recording:
+  dir: recordings
+  # 直接写 H.264 MP4，网页可回放；本机已安装 ffmpeg。
+  container: mp4_h264
+
+server:
+  host: 0.0.0.0
+  port: 8080
+
+# true = 无 MVS/无相机时用模拟画面调试 Web
+mock: false

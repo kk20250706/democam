@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+recordings/*
+!recordings/.gitkeep
+*.avi
+*.mp4
+.DS_Store
+.env
+_installer/
+MvSDKLog/
+.pytest_cache/

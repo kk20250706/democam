@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Democrare · 双相机帧同步录制</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div>
+        <h1>Democrare</h1>
+        <p>双路 Bayer8 · 90fps 目标 · MVS SDK 帧同步</p>
+      </div>
+    </div>
+    <div class="badges" id="badges">
+      <span class="badge" id="badge-sync">帧同步 · —</span>
+      <span class="badge" id="badge-rec">录像 · 停止</span>
+      <span class="badge" id="badge-exp">曝光 · —</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="recording-indicator" class="recording-indicator" role="status" aria-live="polite" hidden>
+      <span class="recording-dot" aria-hidden="true"></span>
+      <strong>正在录像</strong>
+      <span id="recording-time" class="mono">00:00:00</span>
+      <span id="recording-session" class="recording-session"></span>
+    </div>
+
+    <section class="previews">
+      <figure class="view">
+        <figcaption>
+          <span>CAM 0</span>
+          <span id="fps0" class="mono" title="相机实时接收帧率">实时 0.00 FPS</span>
+        </figcaption>
+        <img id="img0" alt="cam0 preview" />
+      </figure>
+      <figure class="view">
+        <figcaption>
+          <span>CAM 1</span>
+          <span id="fps1" class="mono" title="相机实时接收帧率">实时 0.00 FPS</span>
+        </figcaption>
+        <img id="img1" alt="cam1 preview" />
+      </figure>
+    </section>
+
+    <section class="controls">
+      <div class="group">
+        <button id="btn-start" class="primary">启动相机 / 帧同步</button>
+        <button id="btn-stop" class="ghost">停止相机</button>
+      </div>
+      <div class="group">
+        <button id="btn-rec-start" class="danger">开始录像</button>
+        <button id="btn-rec-stop" class="ghost">停止录像</button>
+      </div>
+      <p class="hint" id="msg">就绪。请确认 MVS 已安装，有线网卡与相机同网段。</p>
+    </section>
+
+    <section class="playback">
+      <div class="playback-head">
+        <h2>回放</h2>
+        <button id="btn-refresh" class="ghost small">刷新列表</button>
+      </div>
+      <div class="playback-layout">
+        <ul id="session-list" class="session-list"></ul>
+        <div class="players">
+          <video id="player0" controls playsinline></video>
+          <video id="player1" controls playsinline></video>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
